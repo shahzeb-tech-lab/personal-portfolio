@@ -1,0 +1,18 @@
+{
+  "name": "Shahzeb Raza — Portfolio",
+  "short_name": "Shahzeb Raza",
+  "description": "Founder & Developer of CrownServe — portfolio, projects, skills and certifications.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#F4F3EF",
+  "theme_color": "#F4F3EF",
+  "icons": [
+    {
+      "src": "assets/profile-main.png",
+      "sizes": "1254x1254",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

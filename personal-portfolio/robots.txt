@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://shahzeb-personal-portfolio.vercel.app/sitemap.xml
