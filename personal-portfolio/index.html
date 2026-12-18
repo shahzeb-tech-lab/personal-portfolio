@@ -489,10 +489,11 @@
           </div>
         </article>
 
-        <form class="card contact-form reveal" action="https://formsubmit.co/shaikhshahzebraza843@gmail.com" method="POST">
+        <form class="card contact-form reveal" id="contactForm" action="https://formsubmit.co/shaikhshahzebraza843@gmail.com" method="POST">
           <input type="hidden" name="_subject" value="New portfolio message — Shahzeb Raza">
           <input type="hidden" name="_template" value="table">
-          <input type="hidden" name="_captcha" value="true">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <input type="hidden" name="_next" value="https://shahzeb-personal-portfolio.vercel.app/#contact">
           <label>Name<input name="name" autocomplete="name" required placeholder="Your name"></label>
           <label>Email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
@@ -508,7 +509,8 @@
           </label>
           <label>Message<textarea name="message" rows="6" required placeholder="Tell me a little about it..."></textarea></label>
           <button class="btn btn-accent btn-submit" type="submit">Send message <b aria-hidden="true">↗</b></button>
-          <small class="form-note">Your message is routed to Shahzeb’s email...</small>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+          <small class="form-note">Your message is routed to Shahzeb’s email. If sending fails, email directly: <a href="mailto:shaikhshahzebraza843@gmail.com">shaikhshahzebraza843@gmail.com</a></small>
         </form>
       </div>
     </section>

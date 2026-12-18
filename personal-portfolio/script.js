@@ -344,4 +344,45 @@
     }
   });
   modalCard?.addEventListener('click', (event) => event.stopPropagation());
+
+  /* Contact form: AJAX submit so visitors stay on the page and see a clear
+     success/error message instead of a FormSubmit captcha/server-error page.
+     No-JS fallback still posts to the form action. */
+  const contactForm = $('#contactForm');
+  if (contactForm) {
+    const status = $('#formStatus', contactForm);
+    const submitBtn = $('.btn-submit', contactForm);
+    const originalBtn = submitBtn ? submitBtn.innerHTML : '';
+    contactForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!contactForm.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(contactForm).entries());
+      if (data._honey) return; // honeypot: silently drop bots
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Sending…'; }
+      if (status) { status.textContent = ''; status.className = 'form-status'; }
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/shaikhshahzebraza843@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const result = await res.json().catch(() => ({}));
+        if (!res.ok || String(result.success) !== 'true') {
+          throw new Error(result.message || 'Send failed');
+        }
+        contactForm.reset();
+        if (status) {
+          status.textContent = 'Message sent successfully. Shahzeb will reply by email.';
+          status.classList.add('is-success');
+        }
+      } catch (_) {
+        if (status) {
+          status.textContent = 'Message could not be sent right now. Please email directly: shaikhshahzebraza843@gmail.com';
+          status.classList.add('is-error');
+        }
+      } finally {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = originalBtn; }
+      }
+    });
+  }
 })();

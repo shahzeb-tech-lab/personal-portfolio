@@ -354,6 +354,12 @@ p{color:var(--muted)}
 .contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--red-deep);background:#fff;box-shadow:0 0 0 4px rgba(255,80,36,.14)}
 .btn-submit{width:100%}
 .form-note{color:#7A6A60;text-align:center}
+.form-note a{color:var(--red-deep);font-weight:800}
+.form-status{margin:0;text-align:center;font-size:14px;font-weight:800}
+.form-status:empty{display:none}
+.form-status.is-success{color:#1E7A34}
+.form-status.is-error{color:#B3261E}
+.btn-submit:disabled{opacity:.65;cursor:wait}
 
 /* Footer — distinct diagonal CTA */
 .site-footer{position:relative;overflow:hidden;background:var(--ink);color:var(--chalk)}
